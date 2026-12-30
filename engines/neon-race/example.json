@@ -1,0 +1,11 @@
+{
+  "fps": 30, "duration": 24, "title": "WHO LASTS THE LONGEST?", "move": "squat",
+  "lanes": [
+    { "name": "HYPE", "color": "#a78bff", "rate": 1.9, "quitAt": 3.9, "quit": "GAVE UP", "why": "the song ended" },
+    { "name": "LUCK", "color": "#3ddc84", "rate": 0.9, "quitAt": 6.6, "quit": "GAVE UP", "why": "it ran out" },
+    { "name": "TALENT", "color": "#ffc21f", "rate": 1.4, "quitAt": 9.4, "quit": "GAVE UP", "why": "never had to try before" },
+    { "name": "MOTIVATION", "color": "#2f9bff", "rate": 1.15, "quitAt": 12.4, "quit": "GAVE UP", "why": "not feeling it today" },
+    { "name": "HABIT", "color": "#ff3d81", "rate": 1.0, "hero": true, "pauseAt": 14.6, "resumeAt": 16.4, "surgeTo": 999,
+      "callouts": [ { "at": 15.4, "to": 16.4, "text": "TIRED?", "size": 62 }, { "at": 16.45, "to": 18.2, "text": "SO WHAT.", "size": 84 } ] }
+  ]
+}

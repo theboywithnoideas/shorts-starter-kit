@@ -1,0 +1,26 @@
+name: publish
+# The only way a video reaches YouTube. Start it by hand, for one approved video. Never add a schedule or a push trigger here.
+on:
+  workflow_dispatch:
+    inputs:
+      branch: { description: "Preview branch holding final.mp4 and metadata.json", required: true }
+      approved_sha: { description: "First 12 characters of the approved final.mp4's sha256", required: true }
+      privacy: { description: "Visibility", type: choice, options: [private, unlisted, public], default: private }
+permissions: { contents: read }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ inputs.branch }}
+      APPROVED_SHA: ${{ inputs.approved_sha }}
+      PRIVACY: ${{ inputs.privacy }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin "refs/heads/$BRANCH" && mkdir pv && git archive FETCH_HEAD | tar -x -C pv
+      - run: python3 tools/upload.py pv/final.mp4 pv/metadata.json --check
+      - run: pip install -q google-api-python-client google-auth
+      - run: python3 tools/upload.py pv/final.mp4 pv/metadata.json
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

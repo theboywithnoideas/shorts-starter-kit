@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;src:url(/assets/fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+// Neon elimination race: glowing stick figures do reps in stacked lanes, drop out one by one, and the hero lane goes wild. Plan schema: README.md.
+const C = document.getElementById('c'), g = C.getContext('2d'), W = 1080, H = 1920, FONT = 'Mont, "DejaVu Sans", sans-serif'; let P = null, LH = 300, TOP = 170;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k, seg = (t, a, b) => clamp((t - a) / (b - a)), ease = (k) => { k = clamp(k); return k * k * (3 - 2 * k); }, out3 = (k) => 1 - Math.pow(1 - clamp(k), 3);
+const hash = (a, b = 0) => { const h = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return h - Math.floor(h); };
+const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; }, rgba = (h, a) => `rgba(${rgb(h).join()},${a})`, mix = (h, k) => `rgb(${rgb(h).map((v) => Math.round(v + (255 - v) * k)).join()})`;
+const FLOOR = 262, X0 = 200; // figure coordinates inside a lane
+function elbow(a, b, len, side) { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.max(1, Math.hypot(dx, dy)), h = Math.sqrt(Math.max(0, len * len - d * d / 4)); return [(a[0] + b[0]) / 2 - dy / d * h * side, (a[1] + b[1]) / 2 + dx / d * h * side]; }
+// ---- moves: u = 0 (top of the rep) .. 1 (bottom), ph = rep phase. Each returns joints. Add your own move here.
+const MOVES = {
+  pushup(u) { const hand = [X0 + 60, FLOOR], foot = [X0 + 420, FLOOR - 6], sh = [X0 + 62, FLOOR - lerp(138, 40, u)], hip = [lerp(sh[0], foot[0], 0.5), lerp(sh[1], foot[1], 0.5)], kn = [lerp(sh[0], foot[0], 0.76), lerp(sh[1], foot[1], 0.76)];
+    return { sh, hip, k1: kn, f1: foot, k2: kn, f2: foot, e1: elbow(sh, hand, 74, -1), h1: hand, e2: elbow(sh, hand, 74, -1), h2: hand, head: [sh[0] - 46, sh[1] - 20] }; },
+  squat(u) { const cx = X0 + 235, f1 = [cx - 7, FLOOR], f2 = [cx + 13, FLOOR], hip = [cx - lerp(0, 46, u), FLOOR - lerp(92, 40, u)], sh = [cx + lerp(0, 16, u), hip[1] - lerp(66, 58, u)], h = [sh[0] + lerp(26, 78, u), sh[1] + lerp(58, 6, u)];
+    return { sh, hip, k1: elbow(hip, f1, 49, -1), f1, k2: elbow(hip, f2, 49, -1), f2, e1: elbow(sh, h, 40, 1), h1: h, e2: elbow(sh, h, 40, 1), h2: h, head: [sh[0] + lerp(0, 8, u), sh[1] - 38] }; },
+  run(u, ph) { const cx = X0 + 235, a = ph * Math.PI, hip = [cx, FLOOR - 92 - Math.abs(Math.sin(a)) * 10], sh = [cx + 18, hip[1] - 64]; const leg = (q) => { const s = Math.sin(q), f = [cx + s * 58, FLOOR - Math.max(0, Math.cos(q)) * 44]; return [elbow(hip, f, 50, -1), f]; }, arm = (q) => { const e = [sh[0] + Math.sin(q) * 34, sh[1] + 32]; return [e, [e[0] + 30, e[1] - 12 - Math.sin(q) * 12]]; };
+    const [k1, f1] = leg(a), [k2, f2] = leg(a + Math.PI), [e1, h1] = arm(a + Math.PI), [e2, h2] = arm(a); return { sh, hip, k1, f1, k2, f2, e1, h1, e2, h2, head: [sh[0] + 8, sh[1] - 38] }; },
+};
+const LYING = { sh: [X0 + 66, FLOOR - 14], hip: [X0 + 190, FLOOR - 12], k1: [X0 + 270, FLOOR - 10], f1: [X0 + 350, FLOOR - 6], k2: [X0 + 270, FLOOR - 10], f2: [X0 + 350, FLOOR - 6], e1: [X0 + 100, FLOOR - 4], h1: [X0 + 132, FLOOR - 2], e2: [X0 + 100, FLOOR - 4], h2: [X0 + 132, FLOOR - 2], head: [X0 + 16, FLOOR - 30] };
+const blend = (a, b, k) => { const o = {}; for (const j in a) o[j] = [lerp(a[j][0], b[j][0], k), lerp(a[j][1], b[j][1], k)]; return o; };
+// ---- lane state at time t (a pure function of t)
+function state(L, t) { const s0 = L.start ?? 0.3, r = L.rate || 1, stop = L.hero ? L.pauseAt ?? 1e9 : L.quitAt ?? 1e9, n = (x) => Math.max(0, Math.floor((x - s0) * r + 1e-6));
+  let ph = Math.max(0, Math.min(t, stop) - s0) * r, count = n(Math.min(t, stop)), down = t > stop ? out3((t - stop) / 0.28) : 0, tired = stop < 1e8 ? seg(t, s0 + (stop - s0) * 0.6, stop) : 0, rage = 0;
+  if (L.hero && t > (L.resumeAt ?? 1e9)) { const q = t - L.resumeAt, k = clamp(q / ((L.surgeEnd ?? P.duration - 0.6) - L.resumeAt)), base = n(stop); down = 1 - out3(q / 0.35); rage = clamp(q / 0.3); tired = 0; ph = (q * 1.2 + q * q * 0.12); count = Math.max(base, Math.round(base * Math.pow((L.surgeTo || 999) / Math.max(1, base), Math.pow(k, 1.15)))); }
+  return { ph, count, down, tired, rage, stop }; }
+function glowLine(pts, col, w, glow) { g.lineCap = g.lineJoin = 'round'; const path = () => { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.stroke(); }; g.save(); g.shadowColor = col; g.shadowBlur = glow; g.strokeStyle = col; g.lineWidth = w; path(); g.shadowBlur = glow * 0.4; g.strokeStyle = mix(col, 0.3); g.lineWidth = w * 0.45; path(); g.restore(); }
+function figure(j, col, dead, glow) { const L = (...n) => glowLine(n.map((k) => j[k]), col, 13, glow); L('hip', 'k2', 'f2'); L('sh', 'e2', 'h2'); L('sh', 'hip', 'k1', 'f1'); L('sh', 'e1', 'h1');
+  const [x, y] = j.head; g.save(); g.shadowColor = col; g.shadowBlur = glow; g.fillStyle = '#0a0a10'; g.strokeStyle = col; g.lineWidth = 9; g.beginPath(); g.arc(x, y, 25, 0, 7); g.fill(); g.stroke(); g.shadowBlur = 0; g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = 3.5;
+  for (const s of [-1, 1]) { const ex = x + s * 9; if (dead) { g.beginPath(); g.moveTo(ex - 5, y - 5); g.lineTo(ex + 5, y + 5); g.moveTo(ex + 5, y - 5); g.lineTo(ex - 5, y + 5); g.stroke(); } else { g.beginPath(); g.arc(ex, y - 1, 4, 0, 7); g.fill(); } } g.restore(); }
+function aura(cx, cy, w, h, col, e, t) { if (e <= 0.01) return; g.save(); g.globalCompositeOperation = 'lighter';
+  const gr = g.createRadialGradient(cx, cy, 10, cx, cy, w * 0.62); gr.addColorStop(0, rgba(col, 0.5 * e)); gr.addColorStop(0.6, rgba(col, 0.28 * e)); gr.addColorStop(1, rgba(col, 0)); g.save(); g.translate(cx, cy); g.scale(1, h / w); g.translate(-cx, -cy); g.fillStyle = gr; g.fillRect(cx - w, cy - w, w * 2, w * 2); g.restore();
+  for (let i = 0; i < 26; i++) { const k = (t * (0.7 + hash(i) * 0.6) + hash(i, 1)) % 1, x = cx + (hash(i, 2) - 0.5) * w * 0.9 + Math.sin(t * 3 + i) * 12, y = cy + h * 0.25 - k * h * (0.6 + 0.5 * e), r = (26 + 34 * hash(i, 3)) * (1 - k * 0.6); const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, rgba(col, 0.34 * e * (1 - k))); q.addColorStop(1, rgba(col, 0)); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); }
+  g.restore(); }
+function bolts(cx, cy, w, h, e, t) { if (e <= 0) return; const f = Math.floor(t * 12); g.save(); g.shadowColor = '#fff'; g.shadowBlur = 16; g.strokeStyle = 'rgba(255,255,255,0.92)'; g.lineWidth = 3.5; g.lineJoin = 'round';
+  for (let b = 0; b < 4; b++) { if (hash(f, b + 9) > 0.4 + e * 0.4) continue; let x = cx + (hash(f, b) - 0.5) * w * 0.9, y = cy - h * 0.6; g.beginPath(); g.moveTo(x, y); for (let i = 0; i < 5; i++) { x += (hash(f + i, b + 3) - 0.5) * 60; y += h * 0.15; g.lineTo(x, y); } g.stroke(); } g.restore(); }
+function text(s, x, y, px, o = {}) { g.save(); g.font = `800 ${px}px ${FONT}`; if (o.max) { const m = g.measureText(s).width; if (m > o.max) { px *= o.max / m; g.font = `800 ${px}px ${FONT}`; } } g.textAlign = o.align || 'left'; g.textBaseline = 'middle'; g.lineJoin = 'round'; if (o.glow) { g.shadowColor = o.glow; g.shadowBlur = 24; } if (o.stroke) { g.strokeStyle = o.stroke; g.lineWidth = px * 0.2; g.strokeText(s, x, y); g.shadowBlur = 0; } g.fillStyle = o.col || '#fff'; g.fillText(s, x, y); g.restore(); }
+function pop(age) { return age < 0 ? 0 : age < 0.12 ? lerp(0.5, 1.15, age / 0.12) : lerp(1.15, 1, clamp((age - 0.12) / 0.1)); }
+function lane(L, i, t) { const s = state(L, t), y0 = TOP + i * LH, sc = LH / 300, dead = s.down > 0.5, u = 0.5 - 0.5 * Math.cos(s.ph * Math.PI * 2);
+  g.save(); g.translate(0, y0); g.scale(1, 1); g.beginPath(); if (!L.hero) { g.rect(0, 0, W, LH); g.clip(); } g.scale(sc, sc); g.translate((W / sc - W) / 2, 0);
+  let j = (MOVES[L.move || P.move || 'pushup'])(u, s.ph); if (s.down > 0) j = blend(j, LYING, s.down); if (dead) { const br = Math.sin(t * 5 + i) * (L.hero ? 5 : 2.5); j.sh[1] -= 3 + br; j.head[1] -= 2 + br * 0.6; } /* still breathing: nothing ever freezes */ const tr = (s.tired * 2 + s.rage * 3) * (1 - s.down); for (const q in j) { j[q][0] += (hash(Math.floor(t * 30), q.charCodeAt(0)) - 0.5) * tr; }
+  const heat = L.hero ? Math.max(0.35 * (1 - s.down), s.rage) : 0; if (L.hero) aura(X0 + 200, 175, 560, 250 + 90 * s.rage, L.color, heat, t);
+  g.strokeStyle = 'rgba(255,255,255,0.38)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(90, FLOOR + 9); g.lineTo(850, FLOOR + 9); g.stroke();
+  g.globalAlpha = 1 - 0.55 * s.down * (L.hero ? 0.3 : 1); figure(j, L.color, dead, 26 + 26 * s.rage); g.globalAlpha = 1; if (L.hero) bolts(X0 + 200, 175, 560, 260, s.rage, t);
+  if (s.tired > 0.05 && !dead) for (let k = 0; k < 4; k++) { const a = (t * 1.6 + k / 4) % 1; g.fillStyle = `rgba(170,225,255,${s.tired * (1 - a)})`; g.beginPath(); g.arc(j.head[0] - 34 - a * 26 - k * 3, j.head[1] - 14 + (k - 1.5) * 13 + a * a * 40, 4, 0, 7); g.fill(); }
+  const fa = t - s.stop; if (fa > 0.1 && fa < 0.9) for (let k = 0; k < 18; k++) { const a = (fa - 0.1) / 0.8; g.fillStyle = `rgba(230,230,240,${0.6 * (1 - a)})`; g.beginPath(); g.arc(X0 + 20 + k * 20 + (hash(k, i) - 0.5) * 60 * a, FLOOR - a * 34 * hash(k, 4), 5 * (1 - a) + 1, 0, 7); g.fill(); }
+  text(L.name, 40, 38, 42, { col: L.color, max: 330 });
+  const bump = 1 + 0.16 * Math.max(0, 1 - ((s.ph % 1) / 0.25)) * (s.down < 0.1 && s.count ? 1 : 0), npx = (62 + 34 * s.rage) * bump; text(String(s.count), 940, 46, npx, { align: 'right' });
+  if (!L.hero && t > s.stop + 0.12) { const k = pop(t - s.stop - 0.12); g.save(); g.translate(645, 96); g.scale(k, k); text(L.quit || 'GAVE UP', 0, 0, 58, { align: 'center', stroke: L.color, glow: L.color, max: 380 }); g.restore(); if (L.why && t > s.stop + 0.5) text(L.why, 645, 150, 31, { align: 'center', col: `rgba(225,225,235,${clamp((t - s.stop - 0.5) * 4)})`, max: 470 }); }
+  for (const c of L.callouts || []) if (t >= c.at && t < c.to) { const k = pop(t - c.at); g.save(); g.translate(668, 84); g.scale(k, k); text(c.text, 0, 0, c.size || 78, { align: 'center', stroke: L.color, glow: L.color, max: 236 }); g.restore(); }
+  g.restore(); if (i) { g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(0, y0, W, 2); } }
+window.init = (plan) => { P = plan; TOP = P.title ? 190 : 60; LH = Math.min(384, ((P.bottom || 1690) - TOP) / P.lanes.length); };
+window.render = (f) => { const t = f / (P.fps || 30), hi = P.lanes.findIndex((l) => l.hero), h = P.lanes[hi], rage = h ? state(h, t).rage : 0; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+  // opening move: fast ease-out zoom from the hero lane to the full board; later a slow creep, and a push toward the hero in the surge
+  const z = lerp(1.5, 1, out3(t / 1.1)) + 0.05 * rage * seg(t, h?.resumeAt ?? 1e9, P.duration) + (h?.pauseAt ? 0.05 * (1 - rage) * seg(t, h.pauseAt, h.resumeAt ?? h.pauseAt + 2) : 0), hy = hi >= 0 ? TOP + (hi + 0.5) * LH : H / 2; let k = rage * 5; for (const L of P.lanes) { const a = t - (L.hero ? L.resumeAt ?? 1e9 : L.quitAt ?? 1e9) - 0.12; if (a > 0 && a < 0.3) k += (L.hero ? 16 : 7) * (1 - a / 0.3); }
+  g.translate(W * 0.45, hy); g.scale(z, z); g.translate(-W * 0.45 + Math.sin(f * 2.4) * k, -hy + Math.cos(f * 3.1) * k * 0.7);
+  if (P.title) text(P.title, W / 2, 112, 66, { align: 'center', max: 960 });
+  P.lanes.forEach((L, i) => L.hero || lane(L, i, t)); if (h) lane(h, hi, t);
+  const fl = h ? t - (h.resumeAt ?? 1e9) : -1; if (fl >= 0 && fl < 0.2) { g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = `rgba(255,255,255,${0.7 * (1 - fl / 0.2)})`; g.fillRect(0, 0, W, H); } };
+document.fonts.load('800 40px Mont').then(() => { window.ready = true; });
+</script></body></html>

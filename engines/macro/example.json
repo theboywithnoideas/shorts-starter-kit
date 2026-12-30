@@ -1,0 +1,65 @@
+{
+ "fps": 30,
+ "frames": 420,
+ "width": 720,
+ "height": 1280,
+ "shots": [
+  {
+   "scene": "throat",
+   "p": {
+    "obj": "seed"
+   },
+   "from": 0,
+   "to": 135,
+   "fadeIn": 6
+  },
+  {
+   "scene": "stomach",
+   "p": {
+    "obj": "seed"
+   },
+   "from": 135,
+   "to": 255
+  },
+  {
+   "scene": "gut",
+   "p": {
+    "glow": "#ffd27a"
+   },
+   "from": 255,
+   "to": 421
+  }
+ ],
+ "caps": [
+  {
+   "from": 0,
+   "to": 70,
+   "text": "What happens if you swallow a seed?",
+   "kind": "q"
+  },
+  {
+   "from": 70,
+   "to": 135,
+   "text": "One smooth squeeze",
+   "kind": "c"
+  },
+  {
+   "from": 135,
+   "to": 255,
+   "text": "Acid. No light. No soil.",
+   "kind": "c"
+  },
+  {
+   "from": 255,
+   "to": 360,
+   "text": "It just rides along",
+   "kind": "c"
+  },
+  {
+   "from": 360,
+   "to": 421,
+   "text": "Seeds can't sprout in you",
+   "kind": "a"
+  }
+ ]
+}

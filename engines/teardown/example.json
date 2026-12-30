@@ -1,0 +1,368 @@
+{
+ "title": "Everything inside a AA battery",
+ "axis": "x",
+ "explodeAt": 1.1,
+ "labelTop": 0.24,
+ "labelBot": 0.84,
+ "rest": 0.12,
+ "cam": {
+  "tx": 2,
+  "ty0": 0,
+  "ty1": 3,
+  "d0": 210,
+  "d1": 430,
+  "el": 0.2,
+  "creep": 1.2
+ },
+ "parts": [
+  {
+   "name": "Positive cap (+)",
+   "sub": "steel button",
+   "shape": "lathe",
+   "off": [
+    24.3,
+    0,
+    0
+   ],
+   "y0": 0,
+   "y1": 66.0,
+   "ex": -39.25,
+   "anchor": [
+    25.2,
+    0,
+    0
+   ],
+   "c": [
+    25.25,
+    0,
+    0
+   ],
+   "size": 14,
+   "at": 2.3,
+   "profile": [
+    [
+     0.001,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     0.4
+    ],
+    [
+     2.9,
+     0.7
+    ],
+    [
+     2.7,
+     1.8
+    ],
+    [
+     0.001,
+     1.9
+    ]
+   ],
+   "color": "#c4c8ce",
+   "metal": 1,
+   "rough": 0.2
+  },
+  {
+   "name": "Steel can",
+   "sub": "with printed label",
+   "shape": "can",
+   "off": [
+    -24.2,
+    0,
+    0
+   ],
+   "y0": 0,
+   "y1": 46.5,
+   "ex": -14.05,
+   "anchor": [
+    23.3,
+    0,
+    0
+   ],
+   "c": [
+    0.05000000000000071,
+    0,
+    0
+   ],
+   "size": 48.5,
+   "at": 3.9,
+   "r": 7.25,
+   "h": 48.5,
+   "label": [
+    "#141414",
+    "#141414",
+    "#b8862c",
+    "#e8c060"
+   ],
+   "text": "AA",
+   "text2": "1.5V",
+   "metal": 0.3,
+   "rough": 0.25,
+   "clearcoat": 1
+  },
+  {
+   "name": "Cathode ring",
+   "sub": "manganese dioxide + graphite",
+   "shape": "tube",
+   "off": [
+    -21.5,
+    0,
+    0
+   ],
+   "y0": 0,
+   "y1": 27.0,
+   "ex": -14.0,
+   "anchor": [
+    20.5,
+    0,
+    0
+   ],
+   "c": [
+    0.0,
+    0,
+    0
+   ],
+   "size": 43.0,
+   "at": 5.7,
+   "ro": 6.85,
+   "ri": 4.4,
+   "h": 43,
+   "color": "#1e1e20",
+   "rough": 0.9
+  },
+  {
+   "name": "Paper separator",
+   "sub": "keeps the halves apart",
+   "shape": "tube",
+   "off": [
+    -22,
+    0,
+    0
+   ],
+   "y0": 0,
+   "y1": 7.5,
+   "ex": -14.0,
+   "anchor": [
+    21,
+    0,
+    0
+   ],
+   "c": [
+    0.0,
+    0,
+    0
+   ],
+   "size": 44,
+   "at": 7.7,
+   "ro": 4.4,
+   "ri": 4.15,
+   "h": 44,
+   "color": "#ece6d6",
+   "rough": 0.95
+  },
+  {
+   "name": "Zinc anode gel",
+   "sub": "zinc powder + potassium hydroxide",
+   "shape": "bumpyCyl",
+   "off": [
+    -21,
+    0,
+    0
+   ],
+   "y0": 0,
+   "y1": -12.0,
+   "ex": -14.0,
+   "anchor": [
+    20,
+    0,
+    0
+   ],
+   "c": [
+    0.0,
+    0,
+    0
+   ],
+   "size": 42,
+   "at": 9.3,
+   "r": 4.1,
+   "h": 42,
+   "color": "#8d9096",
+   "rough": 0.55,
+   "metal": 0.4
+  },
+  {
+   "name": "Brass collector nail",
+   "sub": "carries the electrons out",
+   "shape": "nail",
+   "off": [
+    14,
+    0,
+    0
+   ],
+   "y0": 0,
+   "y1": -31.5,
+   "ex": -9,
+   "anchor": [
+    13,
+    0,
+    0
+   ],
+   "c": [
+    -5,
+    0,
+    0
+   ],
+   "size": 38,
+   "at": 11.1,
+   "r": 0.7,
+   "h": 38,
+   "head": 2.2,
+   "rot": [
+    0,
+    0,
+    1.5707963267948966
+   ],
+   "noflip": 1
+  },
+  {
+   "name": "Plastic seal",
+   "sub": "locks the gel in",
+   "shape": "lathe",
+   "off": [
+    -24.6,
+    0,
+    0
+   ],
+   "y0": 0,
+   "y1": -51.0,
+   "ex": 9.350000000000001,
+   "anchor": [
+    -23.1,
+    0,
+    0
+   ],
+   "c": [
+    -23.35,
+    0,
+    0
+   ],
+   "size": 14,
+   "at": 12.9,
+   "profile": [
+    [
+     1.2,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     2.5
+    ],
+    [
+     1.2,
+     2.5
+    ],
+    [
+     1.2,
+     0
+    ]
+   ],
+   "color": "#3a6ad0",
+   "rough": 0.35,
+   "clearcoat": 0.6
+  },
+  {
+   "name": "Negative cap (\u2212)",
+   "sub": "flat steel end",
+   "shape": "cyl",
+   "off": [
+    -25.3,
+    0,
+    0
+   ],
+   "y0": 0,
+   "y1": -70.5,
+   "ex": 11.0,
+   "anchor": [
+    -25.7,
+    0,
+    0
+   ],
+   "c": [
+    -25.0,
+    0,
+    0
+   ],
+   "size": 13.2,
+   "at": 14.5,
+   "r": 6.6,
+   "h": 0.6,
+   "bevel": 0.15,
+   "color": "#c4c8ce",
+   "metal": 1,
+   "rough": 0.2
+  }
+ ],
+ "end": {
+  "at": 16.4,
+  "text": "= 1.5 volts"
+ },
+ "focus": [
+  {
+   "i": 0,
+   "from": 2.2,
+   "to": 3.8
+  },
+  {
+   "i": 1,
+   "from": 3.8,
+   "to": 5.6
+  },
+  {
+   "i": 2,
+   "from": 5.6,
+   "to": 7.6
+  },
+  {
+   "i": 3,
+   "from": 7.6,
+   "to": 9.2
+  },
+  {
+   "i": 4,
+   "from": 9.2,
+   "to": 11.0
+  },
+  {
+   "i": 5,
+   "from": 11.0,
+   "to": 12.8
+  },
+  {
+   "i": 6,
+   "from": 12.8,
+   "to": 14.4
+  },
+  {
+   "i": 7,
+   "from": 14.4,
+   "to": 15.899999999999999
+  }
+ ],
+ "overviewAt": 15.899999999999999,
+ "focusK": 4.6,
+ "fps": 30,
+ "frames": 540,
+ "width": 720,
+ "height": 1280
+}

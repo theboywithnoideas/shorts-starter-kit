@@ -1,0 +1,33 @@
+name: voice
+# Makes fish.audio voices and pushes them to the voice-out branch. Runs only when started by hand or by Claude, never on a schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: "Path of script.json (leave empty to search for voices)", required: false }
+      takes: { description: "Takes per line", required: false, default: "3" }
+      find: { description: "Voice names to search for, comma separated", required: false }
+      model: { description: "fish.audio model", required: false, default: "s3-pro-free" }
+permissions: { contents: write }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+      FISH_MODEL: ${{ inputs.model }}
+      SCRIPT: ${{ inputs.script }}
+      TAKES: ${{ inputs.takes }}
+      NAMES: ${{ inputs.find }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: '[ -n "$FISH_API_KEY" ] || { echo "Add the FISH_API_KEY secret first (SETUP.md)"; exit 1; }'
+      - if: inputs.find != ''
+        run: python3 tools/fish_find.py
+      - if: inputs.script != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q faster-whisper numpy
+          python3 tools/fish_takes.py "$SCRIPT" "$TAKES"
+      - name: Push the result to the voice-out branch
+        run: |
+          cd out/voice && git init -q -b voice-out && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm voice
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" voice-out
