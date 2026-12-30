@@ -1,7 +1,16 @@
 {
   "name": "shorts-starter-kit",
   "private": true,
-  "description": "Make vertical Shorts from code: neon race, macro 3D, teardown, blocky story and 2D toon engines.",
-  "scripts": { "check": "node tools/check.js" },
-  "dependencies": { "playwright": "1.49.1", "three": "0.170.0" }
+  "description": "Make vertical Shorts from code: neon race, macro 3D, teardown, blocky story, 2D toon and promo engines.",
+  "scripts": {
+    "setup": "bash tools/setup.sh",
+    "update": "bash tools/update.sh",
+    "check": "node tools/check.js",
+    "short": "node tools/short.js",
+    "stills": "node tools/render.js"
+  },
+  "dependencies": {
+    "playwright": "1.49.1",
+    "three": "0.170.0"
+  }
 }

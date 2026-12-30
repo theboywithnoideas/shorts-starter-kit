@@ -3,10 +3,10 @@
 Judge every finished render before the owner sees it. Be the bored stranger with a thumb on the screen, not the person who made it.
 
 ## 1. Measure
-`python3 tools/judge.py out/<name>.mp4 out/judge`. Any FAIL goes straight to fixing. For each "look" line, decide whether it is on purpose.
+`npm run -s short` already did this and wrote `out/judge/` (for any other file: `python3 tools/judge.py out/<name>.mp4 out/judge`). Any FAIL goes straight to fixing. For each "look" line, decide whether it is on purpose.
 
 ## 2. Look and score
-Open `sheet.jpg` and `opening.jpg`, plus full-size stills of the hook, the payoff and anything doubtful (`ffmpeg -ss T -i video -frames:v 1 still.png`). Claude can't hear, so judge sound from the cue times, the loudness report and the word match in `voice_build.py`, and say so to the owner.
+Open `sheet.jpg` and `opening.jpg`, plus at most three larger stills side by side, of the hook, the payoff and the most doubtful moment (`ffmpeg -ss T -i video -frames:v 1 still.png`). Claude can't hear, so judge sound from the cue times, the loudness report and the word match in `voice_build.py`, and say so to the owner.
 
 Score 1 to 10, and write **the time and the evidence** for each score. A score without a frame to point at doesn't count.
 | Area | 9 or 10 means |
@@ -23,7 +23,7 @@ Score 1 to 10, and write **the time and the evidence** for each score. A score w
 
 ## 3. Fix and redo
 1. List the problems, worst first. Fix the cause in the script, plan or engine, at most three per round. Don't patch over it.
-2. Check the fix on stills, then render again. Only re-render what changed when you can (`--from`, `--to`).
+2. Fix everything you found in this round together, check it on one contact sheet of only the changed moments, then render once.
 3. Judge the **new** file from zero. If a fix made something else worse, go back.
 4. Log the round in `videos/<name>/judge.md`: scores, what was wrong, what changed.
 

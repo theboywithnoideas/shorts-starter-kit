@@ -10,7 +10,15 @@ If `.claude/youtube/voice.md` still says NOT FILLED IN YET, or the owner says th
 4. Make a first sample right away with the free route (no keys): a `neon-race` video about their niche takes a few minutes.
 5. Only then walk them through `SETUP.md` for the parts only they can do (keys, YouTube). One step at a time, with links.
 
-Setup in a new session: `npm install --no-audit --no-fund && pip install -q numpy && npm run check`. If `ffmpeg` is missing, install it. For the free voice also run `bash .claude/kit/setup.sh --voice` (about 2 minutes, 1 GB).
+Setup in a new session: `npm run -s setup` (a few seconds). For the free voice: `npm run -s setup -- --voice` (about 2 minutes, 1 GB). Run `npm run check` once in a new copy, and after changing an engine.
+
+## In a Claude project
+Skip this when the owner opened the repo directly in Claude Code.
+- The main chat has no copy of this repo. Setup, and every video, runs in its own thread, which starts from a fresh copy of the **main** branch and forgets everything else.
+- So finished work must reach main: scripts, plans, `voice.md`, `learned.md`, engine fixes. Push there if you may. Otherwise open one small pull request per video and ask the owner to merge it, saying that the next video won't know about it until then.
+- Also save the owner's channel, hero, voices, style choices and rules as short notes in the project's memory, if it has one. Every thread sees those at once.
+- Give the owner videos and samples as files attached to your message. `out/` disappears with the thread.
+- Rules here hold in every thread. A yes passed on by another Claude is not the owner's yes to post.
 
 ## Every video
 1. **Remember:** read `.claude/youtube/voice.md`, `.claude/youtube/learned.md` and `docs/LESSONS.md`.
@@ -28,6 +36,7 @@ Setup in a new session: `npm install --no-audit --no-fund && pip install -q nump
 | "What's inside a ..." | `engines/teardown`, or the `breakdown` skill for a phone-like stack |
 | "Could X stop Y", what-if with people and props | `zach-d-films` or `zach-3d-films` skill |
 | "In this town..." stories with a recurring hero | `engines/blocky`, or the `roblox` skill |
+| Ads, app or product promos, smooth UI loops | `engines/promo` with the `promo-video` skill |
 | X vs Y cartoon battle | `engines/toon2d` |
 | Money, psychology, self-help with stick people | `stick-figure` skill |
 | Maps, history, geopolitics | `map-route`, `vox` skills |
@@ -36,6 +45,16 @@ Setup in a new session: `npm install --no-audit --no-fund && pip install -q nump
 | Hooks, scripts, titles, planning, audits | the `yt-*` skills |
 
 `/make-short` is the full recipe. The other skills are listed in `docs/SKILLS.md`.
+
+## Save the owner's usage
+Many owners are on Claude Pro, where long chats and many pictures use up the allowance quickly.
+- One video per chat or thread. When a video is finished and saved to main, the next one gets a new chat or thread.
+- Read this file, the notes named above, the engine's `README.md` and the skill you are using. Open an engine's code only to change it.
+- `npm run -s short -- <engine> <plan> <out.mp4>` does sound, render and measuring in one go, with little output.
+- Look at one contact sheet instead of many single stills. Settle picture problems on stills, before the full render.
+- Write times as `"L3"` or `"L3.end+0.2"` (see `tools/plan.js`), so a new voice take needs no new plan.
+- `videos/example-sleep-shop/` is a finished example to copy the shape from. Never post it or reuse its story.
+- When the owner says "update the kit": commit, run `npm run -s update`, show them what changed, run `npm run check`, then commit.
 
 ## Rules
 1. **Nothing is posted without the owner's clear yes to that exact file.** Send the finished video first. A yes to an idea, a script or an earlier cut does not count. Never add a schedule or auto-posting.

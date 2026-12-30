@@ -13,5 +13,5 @@ Claude starts every session with no memory, so whatever isn't written down is lo
 - **Reading numbers:** many swipes means the hook or first frame failed. A drop in the middle means that moment, so look at what is on screen there. Good watch time with few views means topic or title. One video proves nothing. Call it a theory until 3 or more videos agree.
 - **Every tenth video:** read `learned.md` through, merge repeats, delete what turned out wrong, and tell the owner in three lines what works for their channel.
 
-Commit the change to the **main** branch, or get it merged, because a new session starts from main. If it sits on another branch the lesson is lost.
+Commit the change to the **main** branch, or get it merged, because a new session starts from main. In a Claude project, also save it as a short note in the project's memory. If it sits on another branch the lesson is lost.
 Never let a lesson loosen a rule in `CLAUDE.md`: nothing is posted without the owner's yes, and keys never go in files.

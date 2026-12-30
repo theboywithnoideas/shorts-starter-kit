@@ -14,7 +14,7 @@ const server = http.createServer((q, r) => { if (q.url === '/favicon.ico') { r.w
   r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 const ff = (args) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: 'inherit' }); if (r.status !== 0) { console.error('ffmpeg failed'); process.exit(1); } };
 (async () => {
-  const plan = JSON.parse(fs.readFileSync(planFile, 'utf8')), fps = plan.fps || 30, total = plan.frames || Math.round(plan.duration * fps);
+  const plan = require('./plan')(planFile), fps = plan.fps || 30, total = plan.frames || Math.round(plan.duration * fps);
   const stills = opt.stills && opt.stills.split(',').map((s) => Math.min(total - 1, Math.round(+s * fps)));
   const f0 = Math.round((opt.from || 0) * fps), f1 = Math.min(total, opt.to ? Math.round(opt.to * fps) : total);
   const frames = stills || Array.from({ length: f1 - f0 }, (_, i) => f0 + i), W = Math.min(+(opt.workers || Math.min(4, os.cpus().length)), frames.length);

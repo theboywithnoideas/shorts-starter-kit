@@ -57,7 +57,9 @@ export function buildWorld(scene0) {
   const stripe = tex(256, 64, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#fbf1dc' : '#d8342c'; g.fillRect(i * 32, 0, 32, h); } });
   const awn = m(new THREE.BoxGeometry(4.6, 0.08, 2.6), new THREE.MeshStandardMaterial({ map: stripe, roughness: 0.8 })); awn.position.set(0, 4.35, 0.15); awn.rotation.x = 0.28; st.add(awn);
   for (let k = 0; k < 9; k++) { const sc = m(new THREE.CylinderGeometry(0.255, 0.255, 0.06, 16, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: k % 2 ? '#fbf1dc' : '#d8342c', roughness: 0.8, side: THREE.DoubleSide })); sc.rotation.set(Math.PI / 2, 0, -Math.PI / 2); sc.position.set(-2.04 + k * 0.51, 4.0, 1.42); st.add(sc); }
-  // sign board (no text)
+  // sign board above the awning, shown when the plan has "sign"
+  W.setSign = (text) => { const sg = tex(1024, 224, (g, w, h) => { g.fillStyle = '#2b2140'; g.fillRect(0, 0, w, h); g.strokeStyle = '#ffd36b'; g.lineWidth = 14; g.strokeRect(14, 14, w - 28, h - 28); let f = 130; g.font = `800 ${f}px Mont`; f = Math.min(f, f * (w - 110) / g.measureText(text).width); g.font = `800 ${f}px Mont`; g.fillStyle = '#fff3d0'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 6); });
+    const b = m(new THREE.BoxGeometry(4.3, 0.94, 0.12), plastic('#ffffff', { map: sg, cc: 0.2, rough: 0.6 })); b.position.set(0, 5.15, 0.6); st.add(b); };
   // crates of goods in front
   const crateM = plastic('#b57a43', { map: wood, cc: 0.1, rough: 0.8 });
   function crate(x, kind) {

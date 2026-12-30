@@ -1,0 +1,13 @@
+{"free_voices": {"narrator": "am_michael", "nilo": "af_heart", "buyer": "bm_george"}, "speed": {"narrator": 1.3, "nilo": 1.25, "buyer": 1.15},
+ "lines": [
+ ["narrator", "curious", "In this town, you can sell your sleep."],
+ ["buyer", "warm, sly", "One night. One hundred coins."],
+ ["nilo", "excited", "I don't even like sleeping!"],
+ ["narrator", "bright", "So Nilo sold Monday. Then the whole week."],
+ ["nilo", "proud", "I'm rich!"],
+ ["narrator", "slower, uneasy", "But by Friday, he forgot his own name."],
+ ["nilo", "exhausted", "I want one night back. Please."],
+ ["buyer", "cold", "Of course. One thousand coins."],
+ ["narrator", "quiet", "Nilo had nine hundred."],
+ ["buyer", "smiling", "You could always sell your dreams."]
+ ]}

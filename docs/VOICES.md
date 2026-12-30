@@ -1,6 +1,6 @@
 # Voices
 
-**Free, no key:** `bash .claude/kit/setup.sh --voice` once, then `.claude/kit/.venv/bin/python tools/free_takes.py script.json out/takes`. Clear, a little flat. Good for drafts and explainers.
+**Free, no key:** `npm run -s setup -- --voice` once, then `.claude/kit/.venv/bin/python tools/free_takes.py script.json out/takes`. It speaks slowly, so start at `speed` 1.3. Clear, a little flat. Good for drafts and explainers.
 
 **fish.audio (needs `FISH_API_KEY` as a repository secret):**
 1. Find voices: start the `voice` workflow with `find = "narrator,old man,kid"`.

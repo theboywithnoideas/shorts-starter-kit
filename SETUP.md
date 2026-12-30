@@ -8,8 +8,12 @@ You only need step 1 to start. Claude does the rest and tells you when it needs 
 You need a GitHub account and a Claude plan that includes Claude Code (Pro or higher).
 1. Open this repo on GitHub while signed in.
 2. Click **Use this template**, then **Create a new repository**. Choose **Private**: your scripts, unposted videos and keys belong in a private copy.
-3. Go to [claude.ai/code](https://claude.ai/code) and connect GitHub. Then [install the Claude GitHub App](https://github.com/apps/claude/installations/new) and give it access to your copy.
-4. Pick your copy as the repository and paste the message from `README.md`.
+3. [Install the Claude GitHub App](https://github.com/apps/claude/installations/new) and give it access to your copy.
+4. Then pick one:
+   - **In a Claude project (best for a channel):** make a new project, open its settings, add your copy as its repository, and paste the project message from `README.md` in the project's chat. Claude opens a thread for each video.
+   - **In [Claude Code](https://claude.ai/code):** connect GitHub, pick your copy, and paste the Claude Code message from `README.md`.
+
+If Claude asks you to merge a pull request, do it: that is how what it learned reaches the next video.
 
 ## 2. Better voices with fish.audio (optional)
 There is a free voice that needs no key. For more natural voices:
@@ -31,3 +35,10 @@ Uploading the finished video yourself in the YouTube app is quicker, and lets yo
 Google may keep uploads from a new, unaudited project private. If that happens, switch the video to public in YouTube Studio. Custom thumbnails need a phone-verified channel.
 
 Don't invite anyone to your copy once it holds keys: anyone who can write to it can run the workflows that use them.
+
+## Claude Pro: getting more videos out of it
+- Give each video its own chat, or its own thread in a project. Claude's notes about your channel are saved in the repo, so nothing is lost.
+- Say everything you want in one message (idea, length, mood, voice or not), and give all your notes on a cut together.
+- 2D styles (neon race, promo, 2D cartoon) cost the least. New 3D scenes cost the most.
+- If you hit the limit, wait for the reset and say "carry on". Ask Claude to commit first if you see the warning.
+- To get later improvements to the engines and tools, say "update the kit" (`npm run -s update`). Your videos and notes stay as they are.

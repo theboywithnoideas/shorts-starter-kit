@@ -44,6 +44,8 @@ export function drawFace(g, S, spec, st) {
     g.beginPath(); g.moveTo(x - Math.cos(a) * 34, y - Math.sin(a) * 34 * -1); g.lineTo(x + Math.cos(a) * 34, y + Math.sin(a) * 34 * -1); g.stroke();
   }
   // eyes
+  const tr = st.tired || 0;
+  if (tr) for (const s of [-1, 1]) { const x = cx + s * eyeDX, y = eyeY + 46; g.fillStyle = `rgba(70,30,95,${0.42 * tr})`; g.beginPath(); g.ellipse(x, y, 50, 30, 0, 0, 7); g.fill(); g.strokeStyle = `rgba(35,12,50,${0.75 * tr})`; g.lineWidth = 8; g.beginPath(); g.arc(x, y - 14, 42, Math.PI * 0.18, Math.PI * 0.82); g.stroke(); g.strokeStyle = ink; }
   for (const s of [-1, 1]) {
     const x = cx + s * eyeDX + lx, y = eyeY;
     if (ex === 'blank') { g.fillStyle = ink; g.beginPath(); g.arc(x, y, 9, 0, 7); g.fill(); continue; }
@@ -52,7 +54,7 @@ export function drawFace(g, S, spec, st) {
       g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, y, 42, 50, 0, 0, 7); g.fill(); g.lineWidth = 9; g.stroke();
       g.fillStyle = ink; g.beginPath(); g.arc(x + lx * 0.3, y + 4, 13, 0, 7); g.fill(); continue;
     }
-    const half = ex === 'smug' ? 0.55 : 1;
+    const half = ex === 'smug' ? 0.55 : 1 - 0.45 * tr;
     g.save(); g.beginPath(); g.rect(x - 50, y - 50 + (1 - half) * 90, 100, 120); g.clip();
     g.fillStyle = ink; g.beginPath(); g.ellipse(x, y, 33, 48, 0, 0, 7); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x - 10, y - 17, 11, 15, 0, 0, 7); g.fill(); g.beginPath(); g.arc(x + 11, y + 18, 5.5, 0, 7); g.fill();

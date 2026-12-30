@@ -1,0 +1,15 @@
+{
+  "fps": 30, "bpm": 130, "beats": 36, "duration": 16.615,
+  "music": { "file": "assets/music/final-level.mp3", "start": 73.91, "gain": 0.55 },
+  "theme": { "bg": "#1a4fa3", "accent": "#22c074", "icon": "leaf" },
+  "scenes": [
+    { "at": 0, "kind": "alert", "say": "Your plant\nis *texting you.", "title": "Fern", "text": "hello?? I'm thirsty", "icon": "drop", "theme": { "accent": "#3b9bff" } },
+    { "at": 4, "kind": "search", "say": "Too late\nto google it.", "text": "why is my fern brown", "theme": { "bg": "#a3263d", "accent": "#ff5c6c" } },
+    { "at": 9, "kind": "logo", "say": "Meet *Sprouty.", "icon": "leaf", "theme": { "bg": "#0f6b45", "accent": "#22c074" } },
+    { "at": 13, "kind": "list", "say": "Every plant.\nOne list.", "rows": [ { "text": "Water the fern", "icon": "drop" }, { "text": "Feed the cactus", "icon": "bolt" }, { "text": "Talk to the ivy", "icon": "heart" } ] },
+    { "at": 18, "kind": "toggle", "say": "Reminders?\n*On.", "icon": "bolt", "tap": 2, "theme": { "bg": "#4a35b8", "accent": "#8f74ff" } },
+    { "at": 22, "kind": "stat", "say": "New record.", "to": 30, "label": "days alive", "theme": { "bg": "#b86a00", "accent": "#ffa51f" } },
+    { "at": 27, "kind": "button", "say": "Save *your\nfern.", "text": "Get Sprouty", "tap": 4, "under": "made-up app, real guilt", "theme": { "bg": "#0f6b45", "accent": "#22c074" } },
+    { "at": 34, "kind": "logo", "icon": "leaf" }
+  ]
+}

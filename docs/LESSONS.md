@@ -12,6 +12,9 @@
 - Check a voice model's licence before earning money with it. OmniVoice weights, for example, are non-commercial.
 
 **Making the picture**
+- An upright frame is narrow. In 3D, check on stills that people who walk are really in view.
+- Big labels and signs fight for the same space at the top. Show one at a time.
+- Show the change in a character, not only in the words: tired eyes, a slump, a darker street.
 - Contact sheets catch almost everything: text on faces, props through mouths, cut-off heads. Full renders without one waste time.
 - Heavy glow over a bright sky washes out colour. Check saturation on a still.
 - Write every scene as a pure function of time, so any frame can be rendered alone.
